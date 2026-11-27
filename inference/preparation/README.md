@@ -42,7 +42,7 @@ To build references for every main benchmark scene in one run and use them in ba
 python inference/prepare_references.py --nuscenes /data/nuscenes --cases benchmark/data/windows.json \
     --device cuda --output inputs/val150-refs.safetensors
 python inference/batch.py --nuscenes /data/nuscenes --model /path/to/LandV \
-    --reference-features inputs/val150-refs.safetensors --output-dir predictions
+    --reference-features inputs/val150-refs.safetensors --output-dir predictions/val150
 ```
 
 For your own reference crops, create a JSON object that maps each 32-character nuScenes instance token to an image path relative to the JSON file. Run `python inference/prepare_references.py --images crops.json --output inputs/refs.safetensors`. The encoder downloads `timm/vit_small_patch14_dinov2.lvd142m` on its first use. To use locally available weights, pass `--checkpoint /path/to/model.safetensors`. It resizes RGB crops to 224 × 224 with bicubic interpolation, applies ImageNet normalization and averages the DINOv2 patch embeddings without further normalization. [DINOv2-S/14 weights](https://huggingface.co/timm/vit_small_patch14_dinov2.lvd142m)
