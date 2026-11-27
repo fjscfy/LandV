@@ -1,0 +1,14 @@
+LandV inference source
+
+The LandV source was adapted from the authors' LandV project, based on
+MagicDrive-V2. The GNU Affero General Public License version 3 from that
+project is included as LICENSE.
+
+The files under landv/wan originate from Wan2.1, copyright 2024–2025
+The Alibaba Wan Team Authors. The upstream Apache License 2.0 is included
+in landv/wan/LICENSE.txt. The inference package adds an optional native
+PyTorch attention path and requests tensor-only loading for decoder and
+text encoder checkpoints. Upstream project https://github.com/Wan-Video/Wan2.1
+
+Model weights and nuScenes data are acquired separately from their respective
+distributors. This source distribution contains neither.

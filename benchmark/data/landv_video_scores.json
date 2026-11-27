@@ -1,0 +1,59 @@
+{
+  "model": "LandV",
+  "original_checkpoint_sha256": "e97a358ec7ce9af55c172f2bb87fc65a1f63c59499e9044567e7525848184a20",
+  "release_safetensors_sha256": "cae7e97bf850b870af5467d66ff5772b237f1013eccfd273536bf9e088b7269e",
+  "scoring_frames": [
+    1,
+    16
+  ],
+  "fid": {
+    "pooled": 7.568752434190401,
+    "per_view": {
+      "CAM_FRONT_LEFT": 17.862947532303792,
+      "CAM_FRONT": 12.840203739252104,
+      "CAM_FRONT_RIGHT": 17.62759109367437,
+      "CAM_BACK_RIGHT": 20.301380498972776,
+      "CAM_BACK": 13.589164126229235,
+      "CAM_BACK_LEFT": 21.53303917299479
+    },
+    "view_mean": 17.292387693904512,
+    "view_worst": 21.53303917299479,
+    "worst_camera": "CAM_BACK_LEFT",
+    "per_repeat_pooled": {
+      "r0": 8.563099039280246,
+      "r1": 8.616985607437528,
+      "r2": 8.62240673750739,
+      "r3": 8.57385164176469
+    }
+  },
+  "fvd": {
+    "pooled": 30.44563791819838,
+    "per_view": {
+      "CAM_FRONT_LEFT": 79.92608772292024,
+      "CAM_FRONT": 98.61664948006012,
+      "CAM_FRONT_RIGHT": 91.54766435293611,
+      "CAM_BACK_RIGHT": 86.12353920474101,
+      "CAM_BACK": 136.3392102573888,
+      "CAM_BACK_LEFT": 80.74992642105572
+    },
+    "view_mean": 95.550512906517,
+    "view_worst": 136.3392102573888,
+    "worst_camera": "CAM_BACK",
+    "per_repeat_pooled": {
+      "r0": 36.111819036759904,
+      "r1": 36.36192550767375,
+      "r2": 35.33496329230341,
+      "r3": 37.13357992227452
+    }
+  },
+  "counts": {
+    "n_scenes": 150,
+    "n_repeats": 4,
+    "n_pred_multiview_clips": 600,
+    "n_gt_multiview_clips": 150,
+    "n_pred_camera_clips": 3600,
+    "n_gt_camera_clips": 900,
+    "n_pred_fid_images": 57600,
+    "n_gt_fid_images": 14400
+  }
+}

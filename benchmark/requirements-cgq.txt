@@ -1,0 +1,9 @@
+numpy>=1.24,<2
+scipy>=1.10,<1.16
+Pillow>=10,<12
+torch==2.4.0
+torchvision==0.19.0
+xformers==0.0.27.post2; platform_system == "Linux" and platform_machine == "x86_64"
+huggingface_hub>=0.24,<2
+safetensors>=0.4,<1
+pi3 @ git+https://github.com/yyfz/Pi3.git@9fa3ddb3f8d53041f8b2738df404f62223bbaa7b

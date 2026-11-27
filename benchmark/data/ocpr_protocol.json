@@ -1,0 +1,86 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "enable_thinking": false,
+  "answer_tokens": 256,
+  "gate_prompt": "Inspect this crop of an expected {class_name}.\nCan the target be visually recognized as this category? Judge only from visible shape and structure, not the supplied category or background.\nSmall or partially occluded objects can still be recognizable. However, blurry blobs, distorted structures, or severe generation artifacts are not sufficient.\nReturn only one JSON object:\n{\"recognizable\":\"yes\",\"reason\":\"clear\"}\nUse yes/no. For yes, reason is clear. For no, choose from: missing, wrong_category, blur_or_too_small, occluded_or_truncated, ambiguous.",
+  "prompt": "Decide whether two crops could show the same {class_name} across {relation} in a continuous driving sequence.\nThe visible side may change completely (front, side, or rear). Compare subtype, 3D shape and proportions, paint color/layout, and structural details visible in both views. Ignore background, crop scale, lighting, and viewpoint.\nAnswer yes only when visible evidence supports one stable appearance; answer no for a clear contradiction; answer uncertain when an object is missing, unrecognizable, or the views provide too little comparable evidence. Category match alone is not enough for yes, and a different visible side alone is not enough for no.\nReturn only {{\"consistent\":\"yes\"}}, using yes, no, or uncertain.",
+  "normalization": {
+    "common_raw_fov_xyxy": [
+      18.757327080890974,
+      52.0,
+      1579.36694021102,
+      850.0
+    ],
+    "content_wh": [
+      832,
+      425
+    ],
+    "padding_left_top": [
+      0,
+      27
+    ],
+    "source_geometry": {
+      "gt": {
+        "native_wh": [
+          1600,
+          900
+        ],
+        "raw_to_native_affine": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ours": {
+        "native_wh": [
+          832,
+          480
+        ],
+        "raw_to_native_affine": [
+          0.533125,
+          0.5322222222222223,
+          -10.0,
+          1.0
+        ]
+      },
+      "magicdrive_v2": {
+        "native_wh": [
+          1600,
+          848
+        ],
+        "raw_to_native_affine": [
+          1.0,
+          1.0,
+          0.0,
+          -52.0
+        ]
+      },
+      "dist4t": {
+        "native_wh": [
+          800,
+          424
+        ],
+        "raw_to_native_affine": [
+          0.5,
+          0.5,
+          0.0,
+          -26.0
+        ]
+      },
+      "uniscene": {
+        "native_wh": [
+          512,
+          256
+        ],
+        "raw_to_native_affine": [
+          0.32,
+          0.32,
+          0.0,
+          -16.0
+        ]
+      }
+    }
+  }
+}
