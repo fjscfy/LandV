@@ -2,6 +2,8 @@
 
 **Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture**
 
+[Project Page](https://landv-wm.github.io/)
+
 LandV predicts the next 16 frames of six-view video and 360° LiDAR from the first observation and driving conditions.
 
 ## Release Plan
