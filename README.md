@@ -4,6 +4,12 @@
 
 LandV predicts the next 16 frames of six-view video and 360° LiDAR from the first observation and driving conditions.
 
+## Release Plan
+
+- [x] Release the LandV inference code.
+- [x] Release LandV-Bench evaluation code and metadata.
+- [ ] Release the LandV model weights on Hugging Face.
+
 ## Inference
 
 Start with nuScenes mini, its map expansion and the joint LandV weights. [Inference setup](inference/README.md#install)
