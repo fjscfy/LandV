@@ -15,12 +15,12 @@ PyTorch provides the default attention kernel when FlashAttention is unavailable
 
 ## One clip
 
-Extract nuScenes mini and its map expansion under one directory. Supply a LandV model directory containing `model.safetensors` and `config.json`, or a Hugging Face model ID. [nuScenes downloads](https://www.nuscenes.org/download)
+Extract nuScenes mini and its map expansion under one directory. The commands below download the joint weights on first use. For offline use, pass a directory containing `model.safetensors` and `config.json` to `--model`. [nuScenes downloads](https://www.nuscenes.org/download) · [LandV weights](https://huggingface.co/feng8/LandV)
 
 ```bash
 python inference/prepare.py --nuscenes /data/nuscenes --version v1.0-mini --scene scene-0061 \
     --output inputs/scene-0061.safetensors
-python inference/generate.py --model /path/to/LandV-weights --input inputs/scene-0061.safetensors \
+python inference/generate.py --model feng8/LandV --input inputs/scene-0061.safetensors \
     --prompt "Vehicles moving along a city street." --seed 17 --output-dir predictions
 ```
 
@@ -34,9 +34,9 @@ Use nuScenes v1.0-trainval. For the paper's reference-assisted setting, build pe
 python -m pip install torch==2.4.0 torchvision==0.19.0 timm==1.0.22
 python inference/prepare_references.py --nuscenes /data/nuscenes --cases benchmark/data/windows.json \
     --device cuda --output inputs/val150-refs.safetensors
-python inference/batch.py --nuscenes /data/nuscenes --model /path/to/LandV-weights \
+python inference/batch.py --nuscenes /data/nuscenes --model feng8/LandV \
     --reference-features inputs/val150-refs.safetensors --output-dir predictions/val150
-python inference/batch.py --nuscenes /data/nuscenes --model /path/to/LandV-weights \
+python inference/batch.py --nuscenes /data/nuscenes --model feng8/LandV \
     --reference-features inputs/val150-refs.safetensors --cases benchmark/data/ocpr_windows.json \
     --output-dir predictions/ocpr
 ```

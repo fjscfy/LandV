@@ -13,7 +13,7 @@
   <a href="https://landv-wm.github.io/"><img src="https://img.shields.io/badge/Project-Page-116c68" alt="Project page"></a>
   <a href="inference/README.md"><img src="https://img.shields.io/badge/GitHub-Inference-24292f?logo=github" alt="Inference code"></a>
   <a href="benchmark/README.md"><img src="https://img.shields.io/badge/LandV--Bench-Evaluation-38598b" alt="LandV-Bench evaluation"></a>
-  <img src="https://img.shields.io/badge/Weights-coming_soon-666666?logo=huggingface" alt="Hugging Face weights coming soon">
+  <a href="https://huggingface.co/feng8/LandV"><img src="https://img.shields.io/badge/Hugging_Face-Weights-ffc857?logo=huggingface" alt="LandV weights on Hugging Face"></a>
 </p>
 
 LandV predicts the next 16 frames of six-view video and 360° LiDAR from the first observation and driving conditions.
@@ -22,7 +22,7 @@ LandV predicts the next 16 frames of six-view video and 360° LiDAR from the fir
 
 - [x] Release the LandV inference code.
 - [x] Release LandV-Bench evaluation code and metadata.
-- [ ] Release the LandV model weights on Hugging Face.
+- [x] Release the LandV model weights on Hugging Face.
 
 ## 🚀 Inference
 
@@ -31,7 +31,7 @@ Start with nuScenes mini, its map expansion and the joint LandV weights. [Infere
 ```bash
 python inference/prepare.py --nuscenes /data/nuscenes --version v1.0-mini \
     --scene scene-0061 --output inputs/scene-0061.safetensors
-python inference/generate.py --model /path/to/LandV-weights --input inputs/scene-0061.safetensors \
+python inference/generate.py --model feng8/LandV --input inputs/scene-0061.safetensors \
     --prompt "Vehicles moving along a city street." --seed 17 --output-dir predictions
 ```
 
