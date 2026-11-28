@@ -1,6 +1,6 @@
-<h1 align="center">LandV</h1>
+<p align="center"><img src="assets/landv-wordmark.webp" width="248" alt="LandV"></p>
 
-<p align="center"><strong>Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture</strong></p>
+<h3 align="center">Multimodal World Modeling for Autonomous Driving<br>via Modality-Aligned Asymmetric Dual&#8209;Stream&nbsp;Architecture</h3>
 
 <p align="center">
   Jiasong Feng<sup>1,2</sup>, Chen Liu<sup>2,†</sup>, Zhanjie Zhang<sup>3</sup>, Yimeng Li<sup>2</sup>, Mofan Zhou<sup>2</sup>, Kun Zhan<sup>2</sup>, Qilong Wang<sup>1,*</sup><br>
@@ -23,6 +23,8 @@ LandV predicts the next 16 frames of six-view video and 360° LiDAR from the fir
 - [x] Release the LandV inference code.
 - [x] Release LandV-Bench evaluation code and metadata.
 - [x] Release the LandV model weights on Hugging Face.
+- [ ] Release a controllable generation benchmark covering scene conditions, dynamic objects, and ego trajectories.
+- [ ] Evaluate LandV-generated views for novel-view synthesis with 3D Gaussian Splatting (3DGS).
 
 ## 🚀 Inference
 
