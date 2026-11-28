@@ -1,8 +1,20 @@
-# LandV
+<h1 align="center">LandV</h1>
 
-**Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture**
+<p align="center"><strong>Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture</strong></p>
 
-[Project Page](https://landv-wm.github.io/)
+<p align="center">
+  Jiasong Feng<sup>1,2</sup>, Chen Liu<sup>2,†</sup>, Zhanjie Zhang<sup>3</sup>, Yimeng Li<sup>2</sup>, Mofan Zhou<sup>2</sup>, Kun Zhan<sup>2</sup>, Qilong Wang<sup>1,*</sup><br>
+  <sup>1</sup> Tianjin University &nbsp; · &nbsp; <sup>2</sup> Li Auto Inc. &nbsp; · &nbsp; <sup>3</sup> Zhejiang University<br>
+  <sup>†</sup> Project lead &nbsp; · &nbsp; <sup>*</sup> Corresponding author
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/arXiv-pending-666666?logo=arxiv" alt="arXiv pending">
+  <a href="https://landv-wm.github.io/"><img src="https://img.shields.io/badge/Project-Page-116c68" alt="Project page"></a>
+  <a href="inference/README.md"><img src="https://img.shields.io/badge/GitHub-Inference-24292f?logo=github" alt="Inference code"></a>
+  <a href="benchmark/README.md"><img src="https://img.shields.io/badge/LandV--Bench-Evaluation-38598b" alt="LandV-Bench evaluation"></a>
+  <img src="https://img.shields.io/badge/Weights-coming_soon-666666?logo=huggingface" alt="Hugging Face weights coming soon">
+</p>
 
 LandV predicts the next 16 frames of six-view video and 360° LiDAR from the first observation and driving conditions.
 
@@ -12,7 +24,7 @@ LandV predicts the next 16 frames of six-view video and 360° LiDAR from the fir
 - [x] Release LandV-Bench evaluation code and metadata.
 - [ ] Release the LandV model weights on Hugging Face.
 
-## Inference
+## 🚀 Inference
 
 Start with nuScenes mini, its map expansion and the joint LandV weights. [Inference setup](inference/README.md#install)
 
@@ -23,7 +35,7 @@ python inference/generate.py --model /path/to/LandV-weights --input inputs/scene
     --prompt "Vehicles moving along a city street." --seed 17 --output-dir predictions
 ```
 
-## Benchmark
+## 📊 Benchmark
 
 Use nuScenes v1.0-trainval and [generate the evaluation predictions](inference/README.md#benchmark-predictions) or supply your own [prediction files](benchmark/README.md#prediction-format).
 
