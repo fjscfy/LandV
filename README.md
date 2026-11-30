@@ -1,4 +1,9 @@
-<p align="center"><img src="assets/landv-wordmark.webp" width="248" alt="LandV"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/landv-wordmark-dark.svg">
+    <img src="assets/landv-wordmark.svg" width="248" alt="LandV">
+  </picture>
+</p>
 
 <h3 align="center">Multimodal World Modeling for Autonomous Driving<br>via Modality-Aligned Asymmetric Dual&#8209;Stream&nbsp;Architecture</h3>
 
