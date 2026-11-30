@@ -28,11 +28,12 @@ The output `predictions/scene-0061_r0.npz` contains the first observation and 16
 
 ## Benchmark predictions
 
-Use nuScenes v1.0-trainval. For the paper's reference-assisted setting, build per-instance appearance features from annotated keyframes across each scene, then use them for both sets of windows. [Object reference preparation](preparation/README.md#object-appearance-references)
+Use nuScenes v1.0-trainval. For each 17-frame window, sample one eligible crop per object from keyframes outside the window. Prepare both window lists before generating benchmark predictions. [Object reference preparation](preparation/README.md#object-appearance-references)
 
 ```bash
 python -m pip install torch==2.4.0 torchvision==0.19.0 timm==1.0.22
-python inference/prepare_references.py --nuscenes /data/nuscenes --cases benchmark/data/windows.json \
+python inference/prepare_references.py --nuscenes /data/nuscenes \
+    --cases benchmark/data/windows.json benchmark/data/ocpr_windows.json \
     --device cuda --output inputs/val150-refs.safetensors
 python inference/batch.py --nuscenes /data/nuscenes --model feng8/LandV \
     --reference-features inputs/val150-refs.safetensors --output-dir predictions/val150

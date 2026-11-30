@@ -85,7 +85,7 @@ def main():
     parser.add_argument("--limit", type=int, help="Maximum number of windows in manifest order")
     parser.add_argument("--repeat", type=int, choices=range(4), help="Generate only this repeat")
     parser.add_argument("--prompts", type=Path, help="Override frozen prompts.json captions by scene or OCPR case ID")
-    parser.add_argument("--reference-features", type=Path, help="Optional instance appearance vectors when using --nuscenes")
+    parser.add_argument("--reference-features", type=Path, help="Optional references prepared for these windows or your own images")
     parser.add_argument("--steps", type=int, default=30)
     parser.add_argument("--shift", type=float, default=5.)
     parser.add_argument("--device", default="cuda:0")

@@ -13,7 +13,6 @@ from nuscenes.eval.detection.utils import category_to_detection_name
 from nuscenes.map_expansion.map_api import NuScenesMap
 from PIL import Image
 from pyquaternion import Quaternion
-from safetensors import safe_open
 from safetensors.numpy import save_file
 
 from preparation.geometry import (
@@ -34,6 +33,7 @@ from preparation.geometry import (
     plucker,
     transformed,
 )
+from preparation.references import load_references
 
 CAMERA_SCALE = 0.533333
 
@@ -176,8 +176,25 @@ def rig_intervals(nusc, cameras, sweep):
     return np.stack(intervals)
 
 
+def window_instances(nusc, cameras):
+    return sorted(
+        {
+            nusc.get("sample_annotation", box.token)["instance_token"]
+            for row in cameras
+            for box in nusc.get_boxes(row[1]["token"])
+            if category_to_detection_name(box.name) in CLASSES
+        }
+    )
+
+
 def prepare(nusc, root, scene, start, cases=None, case_id=None, reference_features=None):
     cameras, sweeps, tokens = select_window(nusc, scene, start, cases, case_id)
+    # Shared IDs must refer to the same physical instance in both streams.
+    ids = window_instances(nusc, cameras)
+    if len(ids) > 512:
+        raise ValueError("Clip exceeds the model limit of 512 track IDs")
+    tracks = {token: i for i, token in enumerate(ids)}
+    references, reference_policy = load_references(reference_features, tokens, tracks)
     location = nusc.get("log", scene["log_token"])["location"]
     town = NuScenesMap(dataroot=str(root), map_name=location)
     poses = [transform_sensor(nusc, row) for row in sweeps]
@@ -192,32 +209,6 @@ def prepare(nusc, root, scene, start, cases=None, case_id=None, reference_featur
     depth, valid = first_range(root / sweeps[0]["filename"])
     sweep_times = np.array([r["timestamp"] for r in sweeps], dtype=np.int64)
     elapsed = ((sweep_times - sweep_times[0]) / 1e6).astype(np.float32)
-    # Shared IDs must refer to the same physical instance in both streams.
-    ids = sorted(
-        {
-            nusc.get("sample_annotation", b.token)["instance_token"]
-            for row in cameras
-            for b in nusc.get_boxes(row[1]["token"])
-            if category_to_detection_name(b.name) in CLASSES
-        }
-    )
-    if len(ids) > 512:
-        raise ValueError("Clip exceeds the model limit of 512 track IDs")
-    tracks = {token: i for i, token in enumerate(ids)}
-    references = {}
-    if reference_features:
-        with safe_open(reference_features, framework="np") as features:
-            for token in set(ids).intersection(features.keys()):
-                vector = features.get_tensor(token)
-                if (
-                    vector.shape != (384,)
-                    or vector.dtype not in (np.float16, np.float32)
-                    or not np.isfinite(vector).all()
-                ):
-                    raise ValueError(
-                        f"{token} must contain a finite 384-element float16 or float32 vector"
-                    )
-                references[tracks[token]] = vector
     boxes = [window_boxes(nusc, row[1], p, tracks) for row, p in zip(cameras, poses)]
     output = {
         "first_depth_m": depth,
@@ -278,6 +269,7 @@ def prepare(nusc, root, scene, start, cases=None, case_id=None, reference_featur
         "description": scene["description"],
         "instance_tokens": json.dumps(ids),
         "reference_count": str(len(references)),
+        "reference_policy": reference_policy,
     }
     return output, metadata
 
@@ -308,7 +300,7 @@ def main():
     parser.add_argument(
         "--reference-features",
         type=Path,
-        help="Optional DINOv2-S/14 feature safetensors keyed by nuScenes instance token",
+        help="Optional DINOv2-S/14 references from prepare_references.py for this window or your own images",
     )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
