@@ -21,7 +21,6 @@
   <a href="https://huggingface.co/feng8/LandV"><img src="https://img.shields.io/badge/Hugging_Face-Weights-ffc857?logo=huggingface" alt="LandV weights on Hugging Face"></a>
 </p>
 
-LandV predicts the next 16 frames of six-view video and 360° LiDAR from the first observation and driving conditions.
 
 ## Release Plan
 
