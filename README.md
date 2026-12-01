@@ -21,14 +21,13 @@
   <a href="https://huggingface.co/feng8/LandV"><img src="https://img.shields.io/badge/Hugging_Face-Weights-ffc857?logo=huggingface" alt="LandV weights on Hugging Face"></a>
 </p>
 
+## 📰 News
 
-## Release Plan
+- **2026-11-28** 🤗 We published the [LandV model weights on Hugging Face](https://huggingface.co/feng8/LandV)!
+- **2026-11-27** 🎬 We released the [LandV inference code](inference/README.md) for joint video and LiDAR generation!
+- **2026-11-27** 📊 We open-sourced the [LandV-Bench evaluation code and metadata](benchmark/README.md)!
 
-- [x] Release the LandV inference code.
-- [x] Release LandV-Bench evaluation code and metadata.
-- [x] Release the LandV model weights on Hugging Face.
-- [ ] Release a controllable generation benchmark covering scene conditions, dynamic objects, and ego trajectories.
-- [ ] Evaluate LandV-generated views for novel-view synthesis with 3D Gaussian Splatting (3DGS).
+...
 
 ## 🚀 Inference
 
@@ -51,3 +50,17 @@ python benchmark/evaluate.py --nuscenes /data/nuscenes --predictions predictions
 ```
 
 Results are written to `runs/scores.json`. [Benchmark guide](benchmark/README.md) · [License](LICENSE) · [Third-party notices](inference/NOTICE)
+
+## 📚 Citation
+
+```bibtex
+@misc{feng2026landvmultimodalworldmodeling,
+  title={LandV: Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture},
+  author={Jiasong Feng and Chen Liu and Zhanjie Zhang and Yimeng Li and Mofan Zhou and Kun Zhan and Qilong Wang},
+  year={2026},
+  eprint={2611.38945},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2611.38945},
+}
+```
