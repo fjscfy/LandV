@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/arXiv-pending-666666?logo=arxiv" alt="arXiv pending">
+  <a href="https://arxiv.org/abs/2611.38945"><img src="https://img.shields.io/badge/arXiv-2611.38945-B31B1B?logo=arxiv" alt="arXiv:2611.38945"></a>
   <a href="https://landv-wm.github.io/"><img src="https://img.shields.io/badge/Project-Page-116c68" alt="Project page"></a>
   <a href="inference/README.md"><img src="https://img.shields.io/badge/GitHub-Inference-24292f?logo=github" alt="Inference code"></a>
   <a href="benchmark/README.md"><img src="https://img.shields.io/badge/LandV--Bench-Evaluation-38598b" alt="LandV-Bench evaluation"></a>
