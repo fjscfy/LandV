@@ -43,3 +43,5 @@ python inference/batch.py --nuscenes /data/nuscenes --model feng8/LandV \
 ```
 
 For a run without appearance references, omit `--reference-features`. Batch generation uses the released captions and seeds and skips matching outputs on a rerun. Use `--limit 1 --repeat 0` to try a single rollout. Score the predictions with [LandV-Bench](../benchmark/README.md).
+
+For the downstream 3D reconstruction task, use its [separate windows and generation command](../benchmark/reconstruction/).

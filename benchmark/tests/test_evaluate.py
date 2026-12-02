@@ -60,3 +60,29 @@ class EvaluationTests(unittest.TestCase):
             self.assertEqual(scorer.call_count, 1)
             self.assertEqual(scorer.call_args.args[1:3], ("video.py", "score"))
             self.assertEqual(out.read_text(), "previous report")
+
+    def test_reconstruction_uses_separate_windows_and_persistent_fits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for folder in ("val150", "gs150", "nuscenes"):
+                (root / folder).mkdir()
+            output = root / "runs" / "scores.json"
+            details = {"scores": {"rgb": {"psnr": 20, "mae": 12}, "rgb_range": {"psnr": 21, "mae": 3}}}
+
+            def scorer(python, script, *args):
+                self.assertEqual((python, script), ("splat-python", "reconstruction/run.py"))
+                options = dict(zip(args[::2], args[1::2]))
+                self.assertEqual(options["--predictions"], root / "gs150")
+                self.assertEqual(options["--work-dir"], output.parent / "gs-fits")
+                self.assertEqual(options["--scene"], "scene-0003")
+                options["--out"].write_text(json.dumps(details))
+
+            argv = ["evaluate.py", "--metrics", "reconstruction", "--predictions", str(root),
+                    "--nuscenes", str(root / "nuscenes"), "--reconstruction-python", "splat-python",
+                    "--reconstruction-scene", "scene-0003", "--out", str(output)]
+            with patch.object(sys, "argv", argv), patch.object(evaluate, "run", scorer):
+                evaluate.main()
+            report = json.loads(output.read_text())
+            self.assertEqual(report["details"]["reconstruction"], details)
+            self.assertEqual(report["scores"]["gs_rgb_range_mae_m"], 12)
+            self.assertEqual(report["scores"]["gs_rgb_lidar_range_mae_m"], 3)

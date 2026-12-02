@@ -13,3 +13,4 @@ checkpoints/
 *.pt
 *.pth
 *.npz
+!benchmark/reconstruction/data/camera_geometry.npz

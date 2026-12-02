@@ -18,6 +18,17 @@ Open `runs/scores.json` for the headline `scores` and per-metric `details`. Use 
 | `cgq` | Global CGQ ↑, Object CGQ ↑ (%) | Compare Pi3X depth from RGB with projected LiDAR at frames 2, 7 and 15. Headline scores use δ < 1.25 for the scene and for annotated objects. |
 | `ocpr` | OCPR ↑ (%) | Qwen3.5-9B checks recognition in both crops and appearance consistency in both orders. Each passing pair counts once. |
 
+### Optional downstream task · 3D reconstruction
+
+Fit SplatAD to generated RGB or RGB + LiDAR and render held-out real sensor poses on the original trajectory. The task uses its own 150 windows. Use the reconstruction environment and generate predictions for those windows before running the example below. [Setup, frozen windows and reference results](reconstruction/)
+
+```bash
+python benchmark/evaluate.py --metrics reconstruction --nuscenes /data/nuscenes \
+    --predictions predictions/gs150 --reconstruction-scene scene-0003 --out runs/gs-example.json
+```
+
+Omit `--reconstruction-scene` to score all 150 scenes. Per-fit metrics are stored under `gs-fits/` beside the report and reused when inputs match. [Published per-scene scores](reconstruction/data/per_scene.csv)
+
 ## Prediction format
 
 Generate the [two sets of predictions](../inference/README.md#benchmark-predictions) or export one NumPy archive per window and repeat in this layout.
