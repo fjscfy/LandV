@@ -68,76 +68,23 @@ Results are written to `runs/scores.json`. [Benchmark guide](benchmark/README.md
 
 The joint LandV model lowers video FVD from **38.89 to 30.45** and LiDAR MMD from **0.94 to 0.30** compared with its single-modality variants.
 
-<table>
-  <thead>
-    <tr><th rowspan="2" align="left">Multimodal method</th><th colspan="2">Video</th><th colspan="2">LiDAR</th><th colspan="2">CGQ (%) ↑</th></tr>
-    <tr><th>FID&nbsp;↓</th><th>FVD&nbsp;↓</th><th>MMD&nbsp;↓</th><th>JSD&nbsp;↓</th><th>Global</th><th>Object</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><strong>LandV</strong></td><td align="right"><strong>7.57</strong></td><td align="right"><strong>30.45</strong></td><td align="right"><strong>0.30</strong></td><td align="right"><strong>0.058</strong></td><td align="right"><strong>75.68</strong></td><td align="right"><strong>70.16</strong></td></tr>
-    <tr><td>UniScene</td><td align="right">12.04</td><td align="right">56.38</td><td align="right">4.62</td><td align="right">0.176</td><td align="right">61.22</td><td align="right">54.94</td></tr>
-    <tr><td>UniScene (GT occupancy)</td><td align="right">13.14</td><td align="right">74.52</td><td align="right">3.43</td><td align="right">0.145</td><td align="right">64.01</td><td align="right">61.26</td></tr>
-    <tr><td>UniSceneV2<sup>†</sup></td><td align="right">24.84</td><td align="right">111.74</td><td align="right">2.32</td><td align="right">0.132</td><td align="right">28.90</td><td align="right">31.28</td></tr>
-  </tbody>
-</table>
-
-MMD is scaled by 10⁴. CGQ measures camera–LiDAR geometric agreement. † Different training dataset.
-
-<details>
-<summary>Single-modality results (5 video, 5 LiDAR)</summary>
-
-| Video-only method | FID ↓ | FVD ↓ |
-| :--- | ---: | ---: |
-| LandV (video-only) | 9.81 | 38.89 |
-| MagicDrive-V2 | 22.50 | 92.81 |
-| DiST-T | 14.79 | 40.73 |
-| DriveDreamer-2 | 11.91 | 71.22 |
-| OmniNWM | 16.25 | 51.54 |
-
-DriveDreamer-2 uses RGB conditioning.
-
-| LiDAR-only method | MMD ↓ | JSD ↓ |
-| :--- | ---: | ---: |
-| LandV (LiDAR-only) | 0.94 | 0.079 |
-| RangeLDM | 0.94 | 0.084 |
-| OpenDWM (DiT3) | 0.76 | 0.069 |
-| OpenDWM (MaskGIT) | 1.36 | 0.119 |
-| LaGen | 0.62 | 0.068 |
-
-</details>
-
-<details>
-<summary>Original-paper results (3 methods)</summary>
-
-| Method | FID ↓ | FVD ↓ | MMD ↓ | JSD ↓ |
-| :--- | ---: | ---: | ---: | ---: |
-| UniDriveDreamer | 2.81 | 11.44 | 0.27 | 0.039 |
-| Genesis | 4.24 | 16.95 | – | – |
-| OmniGen | 21.01 | – | 2.94 | 0.105 |
-
-These scores are outside the unified comparison.
-
-</details>
+<p align="center">
+  <a href="assets/table-1-generation.png"><img src="assets/table-1-generation.png" width="850" alt="Paper Table 1. Video, LiDAR and multimodal generation quality on nuScenes, including FID, FVD, MMD, JSD and cross-modal geometric quality."></a>
+</p>
 
 ### Table 2. Object consistency on nuScenes (% ↑)
 
 When both view and time change, LandV’s Object Consistency Pass Rate rises from **36%** for video alone to **82%** for joint generation (41 of 50 pairs).
 
-| Method | Cross-view | Cross-time | Both | Overall |
-| :--- | ---: | ---: | ---: | ---: |
-| **LandV** | 66.0 | **86.0** | **82.0** | **78.0** |
-| DriveDreamer-2 | **70.0** | 82.0 | 74.0 | 75.3 |
-| MagicDrive-V2 | 42.0 | 72.0 | 54.0 | 56.0 |
-| LandV (video-only) | 30.0 | 84.0 | 36.0 | 50.0 |
-| UniScene | 18.0 | 82.0 | 50.0 | 50.0 |
-| DiST-T | 26.0 | 68.0 | 38.0 | 44.0 |
-| OmniNWM | 14.0 | 72.0 | 38.0 | 41.3 |
+<p align="center">
+  <a href="assets/table-2-ocpr.png"><img src="assets/table-2-ocpr.png" width="470" alt="Paper Table 2. Object consistency pass rates across views, across time and across both. LandV achieves 78.0% overall."></a>
+</p>
 
 ### Downstream task · 3D reconstruction
 
 For SplatAD fitted to LandV clips, adding generated LiDAR reduces range MAE on held-out real scans by **77.4%**, from **14.520 m** to **3.288 m**.
 
-<table>
+<table align="center">
   <thead>
     <tr><th rowspan="2" align="left">Source</th><th colspan="2">RGB fit</th><th colspan="2">RGB + LiDAR fit</th></tr>
     <tr><th>PSNR&nbsp;↑</th><th>MAE&nbsp;↓</th><th>PSNR&nbsp;↑</th><th>MAE&nbsp;↓</th></tr>
