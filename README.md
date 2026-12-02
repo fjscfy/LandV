@@ -66,55 +66,90 @@ Results are written to `runs/scores.json`. [Benchmark guide](benchmark/README.md
 
 ### Table 1. Generation quality on nuScenes
 
-Under the unified protocol, joint generation improves both video FVD (38.89 → 30.45) and LiDAR MMD (0.94 → 0.30) over the corresponding single-modality LandV models.
+The joint LandV model lowers video FVD from **38.89 to 30.45** and LiDAR MMD from **0.94 to 0.30** compared with its single-modality variants.
 
-| Output | Method | FID ↓ | FVD ↓ | MMD × 10⁴ ↓ | JSD ↓ | Global CGQ ↑ (%) | Object CGQ ↑ (%) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Video | MagicDrive-V2 | 22.50 | 92.81 | – | – | – | – |
-| Video | DiST-T | 14.79 | 40.73 | – | – | – | – |
-| Video | DriveDreamer-2 | 11.91 | 71.22 | – | – | – | – |
-| Video | OmniNWM | 16.25 | 51.54 | – | – | – | – |
-| Video | Ours (video-only) | 9.81 | 38.89 | – | – | – | – |
-| LiDAR | RangeLDM | – | – | 0.94 | 0.084 | – | – |
-| LiDAR | OpenDWM (DiT3) | – | – | 0.76 | 0.069 | – | – |
-| LiDAR | OpenDWM (MaskGIT) | – | – | 1.36 | 0.119 | – | – |
-| LiDAR | LaGen | – | – | 0.62 | 0.068 | – | – |
-| LiDAR | Ours (LiDAR-only) | – | – | 0.94 | 0.079 | – | – |
-| Both | UniScene | 12.04 | 56.38 | 4.62 | 0.176 | 61.22 | 54.94 |
-| Both | UniScene (GT occupancy) | 13.14 | 74.52 | 3.43 | 0.145 | 64.01 | 61.26 |
-| Both | UniSceneV2 † | 24.84 | 111.74 | 2.32 | 0.132 | 28.90 | 31.28 |
-| Both | UniDriveDreamer ‡ | 2.81 | 11.44 | 0.27 | 0.039 | – | – |
-| Both | Genesis ‡ | 4.24 | 16.95 | – | – | – | – |
-| Both | OmniGen ‡ | 21.01 | – | 2.94 | 0.105 | – | – |
-| Both | **LandV** | **7.57** | **30.45** | **0.30** | **0.058** | **75.68** | **70.16** |
+<table>
+  <thead>
+    <tr><th rowspan="2" align="left">Multimodal method</th><th colspan="2">Video</th><th colspan="2">LiDAR</th><th colspan="2">CGQ (%) ↑</th></tr>
+    <tr><th>FID&nbsp;↓</th><th>FVD&nbsp;↓</th><th>MMD&nbsp;↓</th><th>JSD&nbsp;↓</th><th>Global</th><th>Object</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>LandV</strong></td><td align="right"><strong>7.57</strong></td><td align="right"><strong>30.45</strong></td><td align="right"><strong>0.30</strong></td><td align="right"><strong>0.058</strong></td><td align="right"><strong>75.68</strong></td><td align="right"><strong>70.16</strong></td></tr>
+    <tr><td>UniScene</td><td align="right">12.04</td><td align="right">56.38</td><td align="right">4.62</td><td align="right">0.176</td><td align="right">61.22</td><td align="right">54.94</td></tr>
+    <tr><td>UniScene (GT occupancy)</td><td align="right">13.14</td><td align="right">74.52</td><td align="right">3.43</td><td align="right">0.145</td><td align="right">64.01</td><td align="right">61.26</td></tr>
+    <tr><td>UniSceneV2<sup>†</sup></td><td align="right">24.84</td><td align="right">111.74</td><td align="right">2.32</td><td align="right">0.132</td><td align="right">28.90</td><td align="right">31.28</td></tr>
+  </tbody>
+</table>
 
-† Different training dataset. ‡ Original-paper results under separate protocols. DriveDreamer-2 uses RGB conditioning.
+MMD is scaled by 10⁴. CGQ measures camera–LiDAR geometric agreement. † Different training dataset.
 
-### Table 2. Object Consistency Pass Rate on nuScenes (% ↑)
+<details>
+<summary>Single-modality results (5 video, 5 LiDAR)</summary>
 
-When both camera view and time change, 41 of 50 LandV pairs pass the object recognition and appearance checks (82%), up from 18 of 50 (36%) for the video-only model.
+| Video-only method | FID ↓ | FVD ↓ |
+| :--- | ---: | ---: |
+| LandV (video-only) | 9.81 | 38.89 |
+| MagicDrive-V2 | 22.50 | 92.81 |
+| DiST-T | 14.79 | 40.73 |
+| DriveDreamer-2 | 11.91 | 71.22 |
+| OmniNWM | 16.25 | 51.54 |
+
+DriveDreamer-2 uses RGB conditioning.
+
+| LiDAR-only method | MMD ↓ | JSD ↓ |
+| :--- | ---: | ---: |
+| LandV (LiDAR-only) | 0.94 | 0.079 |
+| RangeLDM | 0.94 | 0.084 |
+| OpenDWM (DiT3) | 0.76 | 0.069 |
+| OpenDWM (MaskGIT) | 1.36 | 0.119 |
+| LaGen | 0.62 | 0.068 |
+
+</details>
+
+<details>
+<summary>Original-paper results (3 methods)</summary>
+
+| Method | FID ↓ | FVD ↓ | MMD ↓ | JSD ↓ |
+| :--- | ---: | ---: | ---: | ---: |
+| UniDriveDreamer | 2.81 | 11.44 | 0.27 | 0.039 |
+| Genesis | 4.24 | 16.95 | – | – |
+| OmniGen | 21.01 | – | 2.94 | 0.105 |
+
+These scores are outside the unified comparison.
+
+</details>
+
+### Table 2. Object consistency on nuScenes (% ↑)
+
+When both view and time change, LandV’s Object Consistency Pass Rate rises from **36%** for video alone to **82%** for joint generation (41 of 50 pairs).
 
 | Method | Cross-view | Cross-time | Both | Overall |
-| --- | ---: | ---: | ---: | ---: |
-| MagicDrive-V2 | 42.0 | 72.0 | 54.0 | 56.0 |
-| DiST-T | 26.0 | 68.0 | 38.0 | 44.0 |
-| DriveDreamer-2 | **70.0** | 82.0 | 74.0 | 75.3 |
-| OmniNWM | 14.0 | 72.0 | 38.0 | 41.3 |
-| UniScene | 18.0 | 82.0 | 50.0 | 50.0 |
-| Ours (video-only) | 30.0 | 84.0 | 36.0 | 50.0 |
+| :--- | ---: | ---: | ---: | ---: |
 | **LandV** | 66.0 | **86.0** | **82.0** | **78.0** |
+| DriveDreamer-2 | **70.0** | 82.0 | 74.0 | 75.3 |
+| MagicDrive-V2 | 42.0 | 72.0 | 54.0 | 56.0 |
+| LandV (video-only) | 30.0 | 84.0 | 36.0 | 50.0 |
+| UniScene | 18.0 | 82.0 | 50.0 | 50.0 |
+| DiST-T | 26.0 | 68.0 | 38.0 | 44.0 |
+| OmniNWM | 14.0 | 72.0 | 38.0 | 41.3 |
 
 ### Downstream task · 3D reconstruction
 
-Adding LandV’s generated LiDAR to the same generated RGB clips reduces SplatAD’s range error on held-out real scans by **77.4%**, from **14.520 m** to **3.288 m**.
+For SplatAD fitted to LandV clips, adding generated LiDAR reduces range MAE on held-out real scans by **77.4%**, from **14.520 m** to **3.288 m**.
 
-| Source used to fit SplatAD | RGB fit · PSNR ↑ (dB) | RGB fit · range MAE ↓ (m) | RGB + LiDAR fit · PSNR ↑ (dB) | RGB + LiDAR fit · range MAE ↓ (m) |
-| --- | ---: | ---: | ---: | ---: |
-| Real observations (reference) | 28.119 | 14.627 | 28.656 | 2.507 |
-| UniScene | 18.347 | 14.600 | 18.425 | 5.438 |
-| **LandV** | **23.620** | **14.520** | **23.723** | **3.288** |
+<table>
+  <thead>
+    <tr><th rowspan="2" align="left">Source</th><th colspan="2">RGB fit</th><th colspan="2">RGB + LiDAR fit</th></tr>
+    <tr><th>PSNR&nbsp;↑</th><th>MAE&nbsp;↓</th><th>PSNR&nbsp;↑</th><th>MAE&nbsp;↓</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>LandV</strong></td><td align="right">23.620</td><td align="right">14.520</td><td align="right">23.723</td><td align="right">3.288</td></tr>
+    <tr><td>UniScene</td><td align="right">18.347</td><td align="right">14.600</td><td align="right">18.425</td><td align="right">5.438</td></tr>
+    <tr><td>Real sensors</td><td align="right">28.119</td><td align="right">14.627</td><td align="right">28.656</td><td align="right">2.507</td></tr>
+  </tbody>
+</table>
 
-Each fit uses a subset of the timestamps in one clip per scene and is scored against real observations at other timestamps on the same trajectory. LandV generation uses first-frame RGB and LiDAR, and UniScene uses first-frame RGB. [Held-out reconstruction example](https://landv-wm.github.io/#reconstruction) · [Evaluation code and protocol](benchmark/reconstruction/) · [Per-scene scores](benchmark/reconstruction/data/per_scene.csv)
+PSNR (dB) and range MAE (m) are measured at held-out poses on the same trajectory in 150 scenes. The real-sensor row fits SplatAD to measured data. LandV generation uses first-frame RGB and LiDAR, and UniScene uses first-frame RGB. [Example renderings](https://landv-wm.github.io/#reconstruction) · [All six metrics](benchmark/reconstruction/#reference-results) · [Per-scene scores](benchmark/reconstruction/data/per_scene.csv)
 
 To reproduce the table and paired confidence intervals on CPU, run `python benchmark/reconstruction/summary.py` with NumPy installed.
 
