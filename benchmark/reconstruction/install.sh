@@ -33,6 +33,6 @@ PY
 python -m pip install -r "$deps" \
     'gsplat @ git+https://github.com/carlinds/splatad.git@6e31ad766d39e0c33f9034a2ed772d51364b2343' \
     'torch==2.4.0' 'torchvision==0.19.0' 'torchmetrics[image]==1.9.0' \
-    'numpy==1.24.2' 'numpy-quaternion==2023.0.4' 'scipy==1.15.3' 'ijson==3.4.0.post0' 'ultralytics==8.4.174'
+    'dataclass-wizard==0.29.3' 'numpy==1.24.2' 'numpy-quaternion==2023.0.4' 'scipy==1.15.3' 'ijson==3.4.0.post0' 'ultralytics==8.4.174'
 export MAX_JOBS="${MAX_JOBS:-4}"
 python -c 'from gsplat.cuda._backend import _C; assert _C is not None; from nerfstudio.configs.method_configs import method_configs; assert "splatad" in method_configs'
